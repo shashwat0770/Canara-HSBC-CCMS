@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CCMS — Call Center Mastery System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f4fb;
+      --bg2: #e8ebf5;
+      --bg3: #dde1f0;
+      --accent: #5b52e8;
+      --accent2: #0090bb;
+      --gold: #c8900a;
+      --danger: #d9304f;
+      --green: #00956e;
+      --text: #1a1c30;
+      --text2: #5a6282;
+      --border: #c8cde6;
+      --card: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(90, 100, 160, .12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: .2s;
+    }
+
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* ── LOGIN ── */
+    #loginScreen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 0%, #d4d0ff 0%, var(--bg) 70%);
+    }
+
+    .login-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 48px;
+      width: 420px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .login-card .logo {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .login-card h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-card p {
+      color: var(--text2);
+      margin: 8px 0 28px;
+      font-size: .9rem;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 6px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: .95rem;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #7b72ff);
+      color: #fff;
+      padding: 14px 24px;
+    }
+
+    .login-card .btn-primary {
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 20px;
+      box-shadow: 0 1px 4px rgba(90, 100, 160, .08);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(91, 82, 232, .05);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e8a500);
+      color: #fff;
+    }
+
+    .btn-accent2 {
+      background: linear-gradient(135deg, var(--accent2), #0077a0);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ── APP SHELL ── */
+    #appShell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      padding: 24px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-logo {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo .app-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-logo .user-info {
+      font-size: .8rem;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .nav-section {
+      padding: 20px 12px 0;
+    }
+
+    .nav-label {
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--text2);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: .2s;
+      margin-bottom: 4px;
+      color: var(--text2);
+      font-size: .9rem;
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background: rgba(91, 82, 232, .07);
+      color: var(--accent);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(91, 82, 232, .12), rgba(0, 144, 187, .08));
+      color: var(--accent);
+      border: 1px solid rgba(91, 82, 232, .25);
+    }
+
+    .nav-item .phase-num {
+      width: 24px;
+      height: 24px;
+      background: var(--bg3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .phase-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-item.locked {
+      opacity: .4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ── TEST MODE: phase-disabled is overridden so all phases are clickable ── */
+    .nav-item.phase-disabled {
+      opacity: 1 !important;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+    }
+
+    /* ── TEST MODE BANNER ── */
+    #testModeBanner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: linear-gradient(90deg, #ff6b35, #f7931e);
+      color: #fff;
+      text-align: center;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 12px rgba(255, 107, 53, .4);
+    }
+
+    #testModeBanner span.tb-pill {
+      background: rgba(255, 255, 255, .25);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: .72rem;
+    }
+
+    body.test-mode-active {
+      padding-top: 28px;
+    }
+
+    .supervisor-badge {
+      margin: auto 12px 0;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .supervisor-badge h4 {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+
+    .agent-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: .8rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-dot.healthy {
+      background: var(--green);
+    }
+
+    .status-dot.issue {
+      background: var(--danger);
+    }
+
+    .status-dot.pending {
+      background: var(--text2);
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+
+    .page {
+      padding: 32px;
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-header h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .step-indicator {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+    }
+
+    .step-dot.done {
+      background: var(--green);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-header .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .card-header h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    .tag-accent {
+      background: rgba(108, 99, 255, .2);
+      color: var(--accent);
+      border: 1px solid rgba(108, 99, 255, .3);
+    }
+
+    .tag-green {
+      background: rgba(0, 200, 150, .15);
+      color: var(--green);
+    }
+
+    .tag-danger {
+      background: rgba(255, 77, 109, .15);
+      color: var(--danger);
+    }
+
+    .tag-gold {
+      background: rgba(255, 215, 0, .15);
+      color: var(--gold);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── UPLOAD ── */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .dropzone:hover,
+    .dropzone.drag {
+      border-color: var(--accent);
+      background: rgba(108, 99, 255, .05);
+    }
+
+    .dropzone .dz-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .dropzone p {
+      color: var(--text2);
+      font-size: .9rem;
+      margin-top: 6px;
+    }
+
+    .file-list {
+      margin-top: 16px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg3);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: .85rem;
+    }
+
+    .file-item .fi-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(108, 99, 255, .2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+    }
+
+    /* ── UDEMY-STYLE LEARN ── */
+    .learn-layout {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 24px;
+    }
+
+    /* ── ROLE SELECTOR ── */
+    .role-selector {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .role-option {
+      flex: 1;
+      background: var(--bg2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .role-option:hover {
+      border-color: var(--text2);
+    }
+
+    .role-option.selected {
+      border-color: var(--accent);
+      background: rgba(108, 99, 255, .08);
+    }
+
+    .role-option .role-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .role-option .role-name {
+      font-weight: 600;
+      font-size: .92rem;
+      color: var(--text);
+    }
+
+    .role-option .role-desc {
+      font-size: .75rem;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    /* ── LOGOUT BUTTON ── */
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(255, 77, 109, .1);
+      border: 1px solid rgba(255, 77, 109, .25);
+      color: var(--danger);
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 77, 109, .2);
+      border-color: var(--danger);
+    }
+
+    .text-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .text-panel-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-weight: 600;
+      font-size: .9rem;
+      position: sticky;
+      top: 0;
+    }
+
+    .text-panel-body {
+      padding: 20px;
+      font-size: .88rem;
+      line-height: 1.7;
+      color: var(--text2);
+      white-space: pre-wrap;
+    }
+
+
+
+    .video-player {
+      background: #1a1a2a;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .video-player video,
+    .video-player iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .video-nav .vid-info {
+      flex: 1;
+      text-align: center;
+      font-size: .85rem;
+      color: var(--text2);
+    }
+
+    .video-thumb-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .video-thumb {
+      flex: 1;
+      background: var(--bg3);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: center;
+      font-size: .78rem;
+      transition: .2s;
+    }
+
+    .video-thumb.active {
+      border-color: var(--accent);
+      background: rgba(108, 99, 255, .1);
+    }
+
+    .video-thumb:hover {
+      border-color: var(--text2);
+    }
+
+    /* ── QUIZ ── */
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+
+    .question-num {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .answer-input {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: .9rem;
+      min-height: 80px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .answer-input:focus {
+      border-color: var(--accent);
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .score-badge.pass {
+      background: rgba(0, 149, 110, .12);
+      color: var(--green);
+      border: 1px solid rgba(0, 149, 110, .25);
+    }
+
+    .score-badge.fail {
+      background: rgba(217, 48, 79, .1);
+      color: var(--danger);
+      border: 1px solid rgba(217, 48, 79, .25);
+    }
+
+    .feedback-text {
+      margin-top: 10px;
+      font-size: .85rem;
+      color: var(--text2);
+      line-height: 1.6;
+      padding: 10px;
+      background: var(--bg2);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── LEADS ── */
+    .leads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .lead-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .lead-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .lead-card.selected {
+      border-color: var(--accent);
+      background: rgba(108, 99, 255, .07);
+    }
+
+    .lead-card .lead-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .lead-card .lead-persona {
+      font-size: .82rem;
+      color: var(--text2);
+    }
+
+    .scenario-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: .85rem;
+      line-height: 1.7;
+      max-height: 280px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg3);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .kpi-card .kpi-val {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .kpi-card .kpi-label {
+      font-size: .75rem;
+      color: var(--text2);
+      margin-top: 2px;
+    }
+
+    /* ── LOADING ── */
+    .loading-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+      0% {
+        width: 0%;
+        opacity: 1;
+      }
+
+      100% {
+        width: 100%;
+        opacity: .3;
+      }
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: .88rem;
+      margin-bottom: 16px;
+    }
+
+    .alert-info {
+      background: rgba(91, 82, 232, .08);
+      border: 1px solid rgba(91, 82, 232, .25);
+      color: var(--accent);
+    }
+
+    .alert-success {
+      background: rgba(0, 149, 110, .08);
+      border: 1px solid rgba(0, 149, 110, .25);
+      color: var(--green);
+    }
+
+    .alert-danger {
+      background: rgba(217, 48, 79, .08);
+      border: 1px solid rgba(217, 48, 79, .25);
+      color: var(--danger);
+    }
+
+    .progress-bar-wrap {
+      background: var(--bg3);
+      border-radius: 4px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 4px;
+      transition: .5s;
+    }
+
+    /* ── VOICE BUTTON ── */
+    .voice-btn {
+      background: rgba(108, 99, 255, .15);
+      border: 1px solid rgba(108, 99, 255, .3);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: .78rem;
+      cursor: pointer;
+      transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .voice-btn:hover {
+      background: rgba(108, 99, 255, .3);
+    }
+
+    .voice-btn.speaking {
+      background: rgba(0, 229, 255, .2);
+      border-color: var(--accent2);
+      color: var(--accent2);
+      animation: pulse .8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from {
+        opacity: .7;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ── CONGRATS MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(60, 60, 100, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 460px;
+      width: 90%;
+      box-shadow: 0 8px 48px rgba(91, 82, 232, .18);
+      animation: popIn .4s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(.7);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-card .confetti {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: var(--text2);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* ── DICTATION BUTTON ── */
+    .dictate-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: .8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: .2s;
+    }
+
+    .dictate-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .dictate-btn.listening {
+      background: rgba(255, 77, 109, .15);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: pulse .8s infinite alternate;
+    }
+
+    /* ── VIDEO EXTRAS ── */
+    .video-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg3);
+      padding: 10px 14px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-size: .9rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dl-btn {
+      font-size: .75rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(0, 229, 255, .15);
+      color: var(--accent2);
+      border: 1px solid rgba(0, 229, 255, .3);
+      text-decoration: none;
+    }
+
+    .dl-btn:hover {
+      background: rgba(0, 229, 255, .3);
+    }
+
+    /* ── FINAL SCOREBOARD MODAL ── */
+    #finalScoreboardModal .modal-card {
+      max-width: 560px;
+      text-align: left;
+    }
+
+    .sb-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .sb-kpi-card {
+      background: var(--bg2);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .sb-kpi-val {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), #e8a500);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sb-kpi-label {
+      font-size: .75rem;
+      color: var(--text2);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .sb-lead-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--bg2);
+      margin-bottom: 6px;
+      font-size: .85rem;
+      border: 1px solid var(--border);
+    }
+
+    .nav-item.scoreboard-unlock {
+      cursor: pointer !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      background: linear-gradient(135deg, rgba(200, 144, 10, .15), rgba(232, 165, 0, .08)) !important;
+      border: 1px solid rgba(200, 144, 10, .4) !important;
+      animation: goldPulse 2s ease-in-out infinite;
+    }
+
+    .nav-item.scoreboard-unlock #finalScoreboardLabel {
+      color: var(--gold) !important;
+      opacity: 1 !important;
+    }
+
+    .nav-item.scoreboard-unlock .phase-num {
+      background: rgba(200, 144, 10, .2) !important;
+      color: var(--gold) !important;
+    }
+
+    @keyframes goldPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(200, 144, 10, .0);
+      }
+
+      50% {
+        box-shadow: 0 0 0 4px rgba(200, 144, 10, .2);
+      }
+    }
+  </style>
+</head>
+
+<body class="test-mode-active">
+  <!-- TEST MODE BANNER -->
+  <div id="testModeBanner">
+    🔧 TEST MODE &nbsp;·&nbsp; All phases unlocked for testing
+    <span class="tb-pill">Phase 1 · Phase 2 · Phase 3 all accessible</span>
+    <span class="tb-pill">Remove this banner when going live</span>
+  </div>
+  <!-- CONGRATS MODAL -->
+  <div id="congratsModal" style="display:none" class="modal-overlay">
+    <div class="modal-card">
+      <div class="confetti" id="congratsEmoji">🎉</div>
+      <h2 id="congratsTitle">Phase Complete!</h2>
+      <p id="congratsMsg">Great work! You've completed this phase of your training.</p>
+      <button class="btn btn-primary" id="congratsBtn" onclick="dismissCongrats()"
+        style="width:auto;padding:12px 32px;">Continue →</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCOREBOARD MODAL -->
+  <div id="finalScoreboardModal" style="display:none" class="modal-overlay"
+    onclick="if(event.target===this)closeFinalScoreboard()">
+    <div class="modal-card" style="max-width:560px;text-align:left;padding:36px 32px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:2rem">🏆</div>
+        <button onclick="closeFinalScoreboard()"
+          style="background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:6px;padding:4px 10px;font-size:.8rem">✕
+          Close</button>
+      </div>
+      <h2
+        style="font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,var(--gold),#ffaa00);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px">
+        Final Scoreboard</h2>
+      <p style="color:var(--text2);font-size:.85rem;margin-bottom:4px" id="sbSubtitle">Average performance across all
+        lead scenarios</p>
+      <div class="sb-kpi-grid" id="sbKpiGrid"></div>
+      <div style="margin-bottom:12px">
+        <div
+          style="font-size:.8rem;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">
+          Per-Lead Results</div>
+        <div id="sbLeadList"></div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:8px"
+        onclick="closeFinalScoreboard();showP3Step_IV_withLoad()">View Full Supervisor Report →</button>
+    </div>
+  </div>
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="logo" style="margin-bottom: 16px;">
+        <img src="/static/logo.png" alt="Canara HSBC Life Insurance" style="max-width: 240px; height: auto;">
+      </div>
+      <h1>CHL FLS Training Portal</h1>
+      <p>Agentic AI Based Training System — 3-Phase Learning</p>
+      <div class="form-group"><label>Select Role</label>
+        <div class="role-selector">
+          <div class="role-option selected" id="roleAdmin" onclick="selectRole('admin')">
+            <div class="role-icon">🛠️</div>
+            <div class="role-name">Admin</div>
+            <div class="role-desc">Upload & manage training</div>
+          </div>
+          <div class="role-option" id="roleSalesperson" onclick="selectRole('salesperson')">
+            <div class="role-icon">💼</div>
+            <div class="role-name">Salesperson</div>
+            <div class="role-desc">Learn & take assessments</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group"><label>Full Name</label><input id="loginName" type="text" placeholder="e.g. Priya Sharma">
+      </div>
+      <div class="form-group"><label>Employee ID</label><input id="loginId" type="text" placeholder="e.g. EMP001"></div>
+      <button class="btn btn-primary" onclick="doLogin()">Begin Training →</button>
+      <div id="loginError" class="alert alert-danger hidden" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="app-name">
+          <img src="/static/logo.png" alt="Canara HSBC"
+            style="height: 20px; vertical-align: middle; margin-right: 4px;">
+          CCMS
+        </div>
+        <div class="user-info" id="sidebarUser">Welcome</div>
+        <div style="font-size:.7rem;margin-top:2px;padding:2px 8px;border-radius:4px;display:inline-block;"
+          id="sidebarRoleBadge"></div>
+      </div>
+      <nav class="nav-section">
+        <div class="nav-label">Phases</div>
+        <div class="nav-item active" id="nav1" onclick="goPhase(1)" style="cursor:pointer">
+          <div class="phase-num">1</div> Phase 1 — Learn
+        </div>
+        <div class="nav-item" id="nav2" onclick="goPhase(2)" style="cursor:pointer">
+          <div class="phase-num">2</div> Phase 2 — Quiz
+        </div>
+        <div class="nav-item" id="nav3" onclick="goPhase(3)" style="cursor:pointer">
+          <div class="phase-num">3</div> Phase 3 — Lead Gen
+        </div>
+        <div id="sidebarLeadsList" style="padding-left:42px;margin-top:4px;display:none;flex-direction:column;gap:6px;">
+        </div>
+
+        <div class="nav-label" style="margin-top:24px">Resources</div>
+        <div class="nav-item" id="nav4" onclick="goPhase(4)">
+          <div class="phase-num">📚</div> Study Material
+        </div>
+
+        <!-- FINAL SCOREBOARD BUTTON — enabled after all leads done -->
+        <div id="navFinalScoreboard" class="nav-item scoreboard-unlock" onclick="openFinalScoreboard()"
+          title="TEST MODE: Final Scoreboard unlocked for testing"
+          style="margin-top:8px; background: linear-gradient(135deg,rgba(255,215,0,.08),rgba(255,170,0,.05)); border:1px solid rgba(255,215,0,.2); cursor:pointer;">
+          <div class="phase-num" style="background:rgba(255,215,0,.15);color:var(--gold)">🏆</div>
+          <span style="color:var(--gold);" id="finalScoreboardLabel">Final Scoreboard</span>
+        </div>
+      </nav>
+      <!-- Logout button -->
+      <button class="logout-btn" id="logoutBtn" onclick="doLogout()" style="display:none">
+        🚪 <span id="logoutBtnText">Logout</span>
+      </button>
+      <div class="supervisor-badge">
+        <h4>🤖 Supervisor A0</h4>
+        <div class="agent-row"><span>A1 Training</span>
+          <div class="status-dot pending" id="dot-a1"></div>
+        </div>
+        <div class="agent-row"><span>A2 Assessment</span>
+          <div class="status-dot pending" id="dot-a2"></div>
+        </div>
+        <div class="agent-row"><span>A3 Scenario</span>
+          <div class="status-dot pending" id="dot-a3"></div>
+        </div>
+        <div class="agent-row"><span>A4 Feedback</span>
+          <div class="status-dot pending" id="dot-a4"></div>
+        </div>
+        <div class="agent-row"><span>A5 Improve</span>
+          <div class="status-dot pending" id="dot-a5"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- ══════════════ PHASE 1 ══════════════ -->
+      <div class="page active" id="phase1Page">
+        <div class="page-header">
+          <h2>Phase 1 — Learn</h2>
+          <p>Upload your training material and watch AI-generated learning videos</p>
+        </div>
+        <div class="step-indicator">
+          <div class="step-dot active" id="p1s1"></div>
+          <div class="step-dot" id="p1s2"></div>
+        </div>
+
+        <!-- Step 1: Upload -->
+        <div id="p1Step1">
+          <div class="card">
+            <div class="card-header">
+              <div class="icon" style="background:rgba(108,99,255,.2)">📄</div>
+              <div>
+                <h3>Upload Training Material</h3>
+                <div style="color:var(--text2);font-size:.82rem">Supports PDF only (Admin uploads)</div>
+              </div>
+            </div>
+            <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+              <input type="file" id="fileInput" multiple accept=".pdf" style="display:none"
+                onchange="handleFileSelect(this)">
+              <div class="dz-icon">☁️</div>
+              <strong>Click to upload or drag & drop</strong>
+              <p>PDF files supported</p>
+            </div>
+            <div class="file-list" id="fileList"></div>
+            <div id="uploadStatus"></div>
+          </div>
+          <div class="nav-bar">
+            <div></div>
+            <button class="btn btn-primary" id="btnGenerateVideos" disabled onclick="generateLearnVideos()">Generate
+              Training Videos →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Text + Videos -->
+        <!-- Salesperson: no-upload notice -->
+        <div id="p1SalespersonNotice" class="hidden">
+          <div class="card" style="text-align:center;padding:40px">
+            <div style="font-size:3rem;margin-bottom:16px">💼</div>
+            <h3 style="margin-bottom:8px">Training Content Loaded</h3>
+            <p style="color:var(--text2);margin-bottom:20px" id="spContentMsg">Your training videos and assessments have
+              been prepared by Admin.</p>
+            <button class="btn btn-primary" id="btnSpGoLearn" onclick="showSalespersonLearnView()">View Training Content
+              →</button>
+          </div>
+        </div>
+
+        <div id="p1Step2" class="hidden">
+          <div class="learn-layout">
+            <!-- VIDEO PANEL (large, center — main focus) -->
+            <div class="video-panel">
+              <div class="card" style="padding:16px">
+                <div class="card-header">
+                  <div class="icon" style="background:rgba(0,229,255,.15)">🎬</div>
+                  <h3>Training Videos</h3>
+                </div>
+                <div id="videoLoadingBar" class="loading-bar" style="margin-bottom:12px;"></div>
+                <div id="videoStatusMsg" class="alert alert-info">Generating AI training videos…</div>
+                <div id="videoPlayerWrap" class="hidden">
+                  <div class="video-title-bar">
+                    <span id="videoTitleTop">Video Title</span>
+                    <a href="#" id="videoDlBtn" class="dl-btn" download>⬇ Download</a>
+                  </div>
+                  <div class="video-player" style="border-radius:0 0 var(--radius) var(--radius)">
+                    <video id="mainVideo" controls style="width:100%;height:100%;"></video>
+                    <div id="videoPlaceholder"
+                      style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1a1a2a;color:#aab0cc;gap:8px;font-size:.85rem;">
+                      <span style="font-size:2rem">🎬</span><span id="videoPlaceholderText">Video ready</span>
+                    </div>
+                  </div>
+                  <div class="video-nav">
+                    <button class="btn btn-outline" id="vidPrev" onclick="changeVideo(-1)">◀ Prev</button>
+                    <div class="vid-info" id="vidInfo">Video 1 of 3</div>
+                    <button class="btn btn-outline" id="vidNext" onclick="changeVideo(1)">Next ▶</button>
+                  </div>
+                  <div class="video-thumb-row" id="videoThumbs"></div>
+                </div>
+              </div>
+              <div id="videosDoneMsg" class="hidden">
+                <div class="alert alert-success">✅ Training complete! You can now take the quiz.</div>
+              </div>
+            </div>
+            <!-- TEXT PANEL (small, right — secondary) -->
+            <div>
+              <div class="text-panel">
+                <div class="text-panel-header">📖 Extracted Content</div>
+                <div class="text-panel-body" id="extractedTextPanel">Uploading and extracting…</div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-bar">
+            <button class="btn btn-outline" id="btnBackToUpload" onclick="backToUpload()">◀ Back</button>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-outline" id="btnViewStudyMaterial" onclick="goPhaseInternal(4)"
+                style="display:none">📚 Study Material</button>
+              <button class="btn btn-primary" id="btnGoQuiz" disabled onclick="moveToPhase2()">Move to Phase 2
+                →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════════ PHASE 2 ══════════════ -->
+      <div class="page" id="phase2Page">
+        <div class="page-header">
+          <h2 id="p2MainTitle">Phase 2 — Knowledge Assessment</h2>
+          <p id="p2Subtitle">Answer all 10 questions from your training material</p>
+        </div>
+        <div class="step-indicator">
+          <div class="step-dot" id="p2s1"></div>
+          <div class="step-dot" id="p2s2"></div>
+          <div class="step-dot" id="p2s3"></div>
+          <div class="step-dot" id="p2s4"></div>
+        </div>
+
+        <!-- Step A: Quiz Form (all 10 questions at once) -->
+        <div id="p2StepA">
+          <div id="quizLoading" class="card" style="text-align:center;padding:40px">
+            <div class="spinner" style="margin:0 auto 12px"></div>
+            <p style="color:var(--text2)">Generating assessment questions from your material…</p>
+          </div>
+          <div id="quizTimerBar" class="hidden"
+            style="position: sticky; top: 0; background: var(--card); padding: 12px 20px; border-bottom: 2px solid var(--accent); z-index: 100; display: flex; justify-content: space-between; align-items: center; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+            <div>
+              <strong style="color: var(--accent); font-size: 1.1rem;">⏱ Time Left: <span
+                  id="quizTimerText">10:00</span></strong>
+              <div style="font-size: 0.8rem; color: var(--text2);" id="quizTimerLabel">MCQ Section</div>
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: 0.9rem; font-weight: 600; color: var(--danger);" id="quizWarningText">Violations:
+                0/3</span>
+              <div style="font-size: 0.75rem; color: var(--text2); margin-top: 2px;">Do not switch tabs</div>
+            </div>
+          </div>
+          <div id="quizContainer" class="hidden"></div>
+          <div class="nav-bar" id="quizNavBar" style="display:none">
+            <button class="btn btn-outline" onclick="goPhaseInternal(1)">◀ Back to Learn</button>
+            <button class="btn btn-primary" id="btnSubmitAll" onclick="submitAllAnswers()">Submit All Answers →</button>
+          </div>
+        </div>
+
+        <!-- Step B: Assessment Report (initial + re-assessment both use this) -->
+        <div id="p2StepB" class="hidden">
+          <div id="assessmentReportCard"></div>
+          <div class="nav-bar" style="border-top:1px solid var(--border);padding-top:20px;margin-top:4px">
+            <div></div>
+            <div style="display:flex;gap:8px" id="p2StepBActions"></div>
+          </div>
+        </div>
+
+        <!-- Step C: Remedial Videos (with graceful fallback) -->
+        <div id="p2StepC" class="hidden">
+          <div class="page-header" style="margin-bottom:16px">
+            <h2 style="font-size:1.2rem">📹 Remedial Training Videos</h2>
+            <p>Review these short videos on your weak topics before re-assessment</p>
+          </div>
+          <div id="remedialVideoWrap">
+            <div class="card" style="text-align:center;padding:40px">
+              <div class="spinner" style="margin:0 auto 12px"></div>
+              <p style="color:var(--text2)">Generating remedial videos for weak topics…</p>
+            </div>
+          </div>
+          <div class="nav-bar">
+            <button class="btn btn-outline" onclick="showP2Step('B')">◀ Back to Report</button>
+            <button class="btn btn-primary" id="btnStartReassess" onclick="startReassessment()">Start Re-Assessment
+              →</button>
+          </div>
+        </div>
+
+        <!-- Step D: Re-Assessment Form -->
+        <div id="p2StepD" class="hidden">
+          <div class="page-header" style="margin-bottom:16px">
+            <h2 style="font-size:1.2rem" id="reassessTitle">🔄 Re-Assessment</h2>
+            <p id="reassessSubtitle">10 new questions focused on your weak areas</p>
+          </div>
+          <div id="reassessLoading" class="card" style="text-align:center;padding:40px">
+            <div class="spinner" style="margin:0 auto 12px"></div>
+            <p style="color:var(--text2)">Generating targeted re-assessment questions…</p>
+          </div>
+          <div id="reassessContainer" class="hidden"></div>
+          <div class="nav-bar" id="reassessNavBar" style="display:none">
+            <button class="btn btn-outline" onclick="showP2Step('C')">◀ Back to Videos</button>
+            <button class="btn btn-primary" id="btnSubmitReassess" onclick="submitReassessment()">Submit Re-Assessment
+              →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════ PHASE 3 ══════════════ -->
+      <div class="page" id="phase3Page">
+        <div class="page-header">
+          <h2>Phase 3 — Lead Generation</h2>
+          <p>Practice live call scenarios with AI customer personas</p>
+        </div>
+        <div class="step-indicator">
+          <div class="step-dot" id="p3s1"></div>
+          <div class="step-dot" id="p3s2"></div>
+          <div class="step-dot" id="p3s3"></div>
+          <div class="step-dot" id="p3s4"></div>
+        </div>
+
+        <!-- Step I: Pick Lead -->
+        <div id="p3StepI">
+          <div class="leads-grid" id="leadsGrid"></div>
+          <div id="leadsLoading" class="card" style="text-align:center;padding:40px;display:none">
+            <div class="spinner" style="margin:0 auto 12px"></div>
+          </div>
+          <div class="nav-bar">
+            <button class="btn btn-outline" onclick="goPhaseInternal(2)">◀ Back to Quiz</button>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-accent2" id="btnStep1Supervisor" style="display:none"
+                onclick="showP3Step_IV_withLoad()">View Final Scoreboard →</button>
+              <button class="btn btn-primary" id="btnStartScenario" disabled onclick="startScenario()">Start Scenario
+                →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step II: Scenario + Response -->
+        <div id="p3StepII" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div class="icon" style="background:rgba(255,215,0,.15)">📋</div>
+              <h3>Customer Scenario</h3>
+            </div>
+            <div class="scenario-box" id="scenarioBox">Loading scenario…</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="icon" style="background:rgba(0,229,255,.15)">🎤</div>
+              <h3>Your Call Response</h3>
+            </div>
+            <div style="position:relative">
+              <textarea class="answer-input" id="callResponse" style="min-height:140px;padding-bottom:44px"
+                placeholder="Type your response to the customer as if you are on the call. Be specific about the product, handling objections, empathy, and closing."></textarea>
+              <button class="dictate-btn" id="dictateBtnLead"
+                onclick="startDictation('callResponse', 'dictateBtnLead')">🎤 Dictate</button>
+            </div>
+          </div>
+          <div class="nav-bar">
+            <button class="btn btn-outline" onclick="showP3Step('I')">◀ Change Lead</button>
+            <button class="btn btn-primary" onclick="submitCallResponse()">Submit Response →</button>
+          </div>
+        </div>
+
+        <!-- Step III: Feedback + KPI -->
+        <div id="p3StepIII" class="hidden">
+          <div id="feedbackLoading" class="card" style="text-align:center;padding:40px">
+            <div class="spinner" style="margin:0 auto 12px"></div>
+            <p style="color:var(--text2);margin-top:8px" id="feedbackLoadingMsg">Analyzing your call performance…</p>
+          </div>
+          <div id="feedbackContent" class="hidden">
+            <div class="card">
+              <div class="card-header">
+                <div class="icon" style="background:rgba(255,77,109,.15)">📝</div>
+                <h3>Call Feedback</h3><span class="tag tag-accent" id="feedbackAgent">A4</span>
+              </div>
+              <div style="font-size:.88rem;line-height:1.75;color:var(--text2);white-space:pre-wrap" id="feedbackText">
+              </div>
+            </div>
+            <div class="card" id="kpiCardWrap" style="display:none">
+              <div class="card-header">
+                <div class="icon" style="background:rgba(0,200,150,.15)">📈</div>
+                <h3>Overall KPI Metrics</h3>
+              </div>
+              <div class="kpi-grid" id="kpiGrid"></div>
+              <div style="margin-top:16px;font-size:.85rem;color:var(--text2)" id="kpiSummary"></div>
+            </div>
+            <div class="card" id="improvCard" style="display:none">
+              <div class="card-header">
+                <div class="icon" style="background:rgba(108,99,255,.15)">🚀</div>
+                <h3>Improvement Plan</h3><span class="tag tag-accent">A5</span>
+              </div>
+              <div style="font-size:.88rem;line-height:1.75;color:var(--text2);white-space:pre-wrap" id="improvText">
+              </div>
+            </div>
+          </div>
+          <div class="nav-bar">
+            <button class="btn btn-outline" onclick="showP3Step('II')">◀ Revise Response</button>
+            <button class="btn btn-accent2" id="btnNextLead" style="display:none" onclick="newLead()">Next Lead
+              ▶</button>
+            <button class="btn btn-primary" id="btnSupervisor" style="display:none" onclick="showP3Step('IV')">View
+              Final Supervisor Report →</button>
+          </div>
+        </div>
+
+        <!-- Step IV: Supervisor -->
+        <div id="p3StepIV" class="hidden">
+          <div id="supervisorLoading" class="card" style="text-align:center;padding:40px">
+            <div class="spinner" style="margin:0 auto 12px"></div>
+            <p style="color:var(--text2);margin-top:8px">Supervisor A0 reviewing all agents…</p>
+          </div>
+          <div id="supervisorContent" class="hidden">
+            <div class="card">
+              <div class="card-header">
+                <div class="icon" style="background:rgba(108,99,255,.2)">🤖</div>
+                <h3>Supervisor A0 — Final Report</h3>
+              </div>
+              <div id="supervisorReport"></div>
+            </div>
+          </div>
+          <div class="nav-bar">
+            <button class="btn btn-outline" onclick="showP3Step('III')">◀ Back to Feedback</button>
+            <button class="btn btn-accent2" onclick="newLead()">Try Another Lead ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════ STUDY MATERIAL ══════════════ -->
+      <div class="page" id="studyMaterialPage">
+        <div class="page-header"
+          style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2>📚 Curated Study Material</h2>
+            <p>Your personalized video library of training concepts and remedial topics</p>
+          </div>
+          <button id="btnBackToPhase1" class="btn btn-outline" onclick="goPhase(1)"
+            style="white-space:nowrap;padding:10px 18px;font-size:.88rem">
+            ◀ Back to Phase 1
+          </button>
+        </div>
+        <div id="studyMaterialLoading" class="card" style="text-align:center;padding:40px;display:none">
+          <div class="spinner" style="margin:0 auto 12px"></div>
+          <p style="color:var(--text2);margin-top:8px">Loading library…</p>
+        </div>
+        <div id="studyMaterialGrid"
+          style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-content:start;">
+        </div>
+        <div id="studyMaterialEmpty" class="hidden" style="text-align:center;padding:40px;color:var(--text2)">
+          <span style="font-size:3rem;display:block;margin-bottom:16px;">📂</span>
+          No videos generated yet. Complete Phase 1 or Remedial tests to add content here!
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const API = '';
+    let sessionId = '', userName = '', currentVideos = [], currentVideoIdx = 0;
+    let extractedText = '', quizQuestions = [], reassessQuestions = [], selectedLeadId = null;
+    let quizScorecard = null, wrongTopics = [], remedialVideos = [], currentRemedialIdx = 0;
+    let reassessAttempt = 0, currentReportData = null;
+    let userRole = 'admin';  // 'admin' or 'salesperson'
+    let currentPhase = 1;    // tracks which phase the user is currently on
+    let phase2Started = false; // true once user clicks 'Move to Phase 2' — locks Phase 1 nav
+
+    // ── ROLE SELECTION ──
+    function selectRole(role) {
+      userRole = role;
+      document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
+      if (role === 'admin') $('roleAdmin').classList.add('selected');
+      else $('roleSalesperson').classList.add('selected');
+    }
+
+    // ── UTILS ──
+    const $ = id => document.getElementById(id);
+    const show = id => $(id).classList.remove('hidden');
+    const hide = id => $(id).classList.add('hidden');
+    const api = async (method, path, body) => {
+      const opts = { method };
+      if (method !== 'GET') {
+        opts.headers = { 'Content-Type': 'application/json' };
+        if (body) opts.body = JSON.stringify(body);
+      }
+      const r = await fetch(API + path, opts);
+      if (!r.ok) { const e = await r.json().catch(() => ({ detail: r.statusText })); throw new Error(e.detail || r.statusText); }
+      return r.json();
+    };
+    const apiForm = async (path, formData) => {
+      const r = await fetch(API + path, { method: 'POST', body: formData });
+      if (!r.ok) { const e = await r.json().catch(() => ({ detail: r.statusText })); throw new Error(e.detail || r.statusText); }
+      return r.json();
+    };
+    function setDot(id, status) {
+      const d = $('dot-' + id);
+      if (!d) return;
+      d.className = 'status-dot ' + (status || 'pending');
+    }
+    function showAlert(containerId, msg, type = 'info') {
+      $(containerId).innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+    }
+
+    // ── LOGIN ──
+    async function doLogin() {
+      const name = $('loginName').value.trim(), eid = $('loginId').value.trim();
+      if (!name || !eid) { $('loginError').textContent = 'Please enter name and employee ID.'; show('loginError'); return; }
+      try {
+        const r = await api('POST', '/api/login', { name, employee_id: eid, role: userRole });
+        sessionId = r.session_id; userName = r.name; userRole = r.role || userRole;
+        hide('loginScreen'); show('appShell');
+        $('sidebarUser').textContent = `${name} · ${eid}`;
+
+        // Show role badge in sidebar
+        const badge = $('sidebarRoleBadge');
+        if (userRole === 'admin') {
+          badge.textContent = '🛠️ ADMIN';
+          badge.style.background = 'rgba(108,99,255,.15)';
+          badge.style.color = 'var(--accent)';
+          badge.style.border = '1px solid rgba(108,99,255,.3)';
+        } else {
+          badge.textContent = '💼 SALESPERSON';
+          badge.style.background = 'rgba(0,229,255,.1)';
+          badge.style.color = 'var(--accent2)';
+          badge.style.border = '1px solid rgba(0,229,255,.3)';
+        }
+
+        // Show logout button
+        $('logoutBtn').style.display = 'flex';
+        $('logoutBtnText').textContent = userRole === 'admin' ? 'Admin Logout' : 'Logout';
+
+        // Configure UI based on role
+        setupRoleUI();
+
+        // Auto-restore any finished leads if user refreshed the page
+        try {
+          const db = await api('GET', '/api/dashboard/' + sessionId);
+          if (db && db.lead_history) {
+            window._allLeadKPIs = window._allLeadKPIs || [];
+            db.lead_history.forEach(h => {
+              if (h.status === 'Finished' || h.kpi) {
+                answeredLeads.add(h.lead_id);
+                if (h.kpi) window._allLeadKPIs.push(h.kpi);
+              }
+            });
+          }
+        } catch (err) { console.log('Could not load past leads state', err); }
+
+        loadLeads();
+      } catch (e) { $('loginError').textContent = e.message; show('loginError'); }
+    }
+
+    function setupRoleUI() {
+      if (userRole === 'admin') {
+        // Admin sees upload UI, phase 1 is active
+        show('p1Step1');
+        hide('p1SalespersonNotice');
+        // Admin can go back from learn view
+        if ($('btnBackToUpload')) $('btnBackToUpload').style.display = '';
+        currentPhase = 1;
+      } else {
+        // Salesperson: hide upload, show learn content directly (if available)
+        hide('p1Step1');
+        show('p1SalespersonNotice');
+        // Check if admin has already created content
+        loadSalespersonContent();
+        currentPhase = 1;
+      }
+      // Update sidebar active state
+      highlightPhaseNav(1);
+    }
+
+    async function loadSalespersonContent() {
+      try {
+        const db = await api('GET', '/api/dashboard/' + sessionId);
+        if (db.learn_videos && db.learn_videos.length > 0) {
+          currentVideos = db.learn_videos;
+          $('spContentMsg').textContent = `${db.learn_videos.length} training video(s) ready. Content prepared by Admin.`;
+        } else {
+          $('spContentMsg').textContent = 'No training content available yet. Please wait for Admin to upload materials.';
+          $('btnSpGoLearn').disabled = true;
+          $('btnSpGoLearn').textContent = 'Waiting for Admin Content…';
+        }
+      } catch (e) {
+        console.warn('Could not load salesperson content:', e);
+        $('spContentMsg').textContent = 'No training content available. Admin has not uploaded materials yet.';
+        $('btnSpGoLearn').disabled = true;
+      }
+    }
+
+    function showSalespersonLearnView() {
+      hide('p1SalespersonNotice');
+      hide('p1Step1');
+      show('p1Step2');
+      // Hide back-to-upload for salesperson
+      if ($('btnBackToUpload')) $('btnBackToUpload').style.display = 'none';
+      // Render videos if loaded
+      if (currentVideos.length > 0) {
+        renderVideos();
+        $('btnGoQuiz').disabled = false;
+      }
+      // Try loading extracted text
+      api('GET', '/api/dashboard/' + sessionId).then(db => {
+        if (db.learn_videos) {
+          // Salesperson viewing content
+        }
+      }).catch(() => { });
+    }
+
+    async function doLogout() {
+      if (userRole === 'admin') {
+        try {
+          await api('POST', '/api/admin/logout', { session_id: sessionId });
+        } catch (e) { console.warn('Admin logout call failed:', e); }
+      }
+      // Reset everything and go back to login
+      sessionId = ''; userName = ''; currentVideos = []; currentVideoIdx = 0;
+      extractedText = ''; quizQuestions = []; reassessQuestions = []; selectedLeadId = null;
+      quizScorecard = null; wrongTopics = []; remedialVideos = []; currentRemedialIdx = 0;
+      reassessAttempt = 0; currentReportData = null; quizInitialized = false;
+      answeredLeads = new Set(); window._allLeadKPIs = [];
+      currentPhase = 1;
+      // Reset Phase 2 lock so Phase 1 is clickable again on next login
+      phase2Started = false;
+      const nav1 = $('nav1');
+      if (nav1) {
+        nav1.classList.remove('phase-disabled');
+        nav1.style.cursor = 'pointer';
+        nav1.onclick = () => goPhase(1);
+      }
+      hide('appShell'); show('loginScreen');
+      // Reset login form
+      $('loginName').value = ''; $('loginId').value = '';
+      // Reset agent dots
+      ['a1', 'a2', 'a3', 'a4', 'a5'].forEach(a => setDot(a, 'pending'));
+    }
+    document.addEventListener('keypress', e => { if (e.key === 'Enter' && $('loginScreen') && !$('loginScreen').classList.contains('hidden')) doLogin(); });
+
+    // ── PHASE NAVIGATION ──
+    // goPhaseInternal: actual navigation (used by system-controlled buttons)
+    function goPhaseInternal(n) {
+      currentPhase = n;
+      ['phase1Page', 'phase2Page', 'phase3Page', 'studyMaterialPage'].forEach((id, i) => {
+        if (i + 1 === n) $(id).classList.add('active'); else $(id).classList.remove('active');
+      });
+      highlightPhaseNav(n);
+      if (n === 2) initQuiz();
+      if (n === 3) { show('p3StepI'); hide('p3StepII'); hide('p3StepIII'); hide('p3StepIV'); updateP3Steps(1); }
+      if (n === 4) renderStudyMaterial();
+    }
+    // goPhase: free navigation — all phases are always clickable
+    function goPhase(n) {
+      goPhaseInternal(n);
+    }
+
+    // moveToPhase2: explicit user action starting Phase 2 (Phase 1 remains accessible)
+    function moveToPhase2() {
+      phase2Started = true;
+      // Hide Study Material's "Back to Phase 1" button is kept visible
+      goPhaseInternal(2);
+    }
+
+    function advanceToPhase2() {
+      moveToPhase2();
+    }
+    function highlightPhaseNav(n) {
+      [1, 2, 3, 4].forEach(i => {
+        const el = $('nav' + i);
+        if (!el) return;
+        el.classList.remove('active');
+        if (i === n) el.classList.add('active');
+      });
+    }
+    function unlockPhase(n) {
+      // Phase nav items remain non-clickable; this just updates visual state
+      const el = $('nav' + n);
+      if (el) el.style.opacity = '1';
+    }
+    function updateSteps(prefix, count, active) {
+      for (let i = 1; i <= count; i++) {
+        const d = $(prefix + i);
+        if (!d) continue;
+        d.className = 'step-dot' + (i < active ? ' done' : i === active ? ' active' : '');
+      }
+    }
+    function updateP3Steps(step) { updateSteps('p3s', 4, step); }
+
+    // ── CONGRATS MODAL ──
+    let _congratsCallback = null;
+    function showCongrats(emoji, title, msg, btnText, callback) {
+      $('congratsEmoji').textContent = emoji;
+      $('congratsTitle').textContent = title;
+      $('congratsMsg').textContent = msg;
+      $('congratsBtn').textContent = btnText || 'Continue →';
+      _congratsCallback = callback || null;
+      $('congratsModal').style.display = 'flex';
+    }
+    function dismissCongrats() {
+      $('congratsModal').style.display = 'none';
+      if (_congratsCallback) { _congratsCallback(); _congratsCallback = null; }
+    }
+
+    // ── TEXT-TO-SPEECH (TTS) ──
+    let _ttsUtterance = null;
+    function speak(text, btnEl) {
+      if (!window.speechSynthesis) { alert('Text-to-speech not supported in this browser.'); return; }
+      // If already speaking this button's text, stop it
+      if (_ttsUtterance && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        if (btnEl) btnEl.classList.remove('speaking');
+        _ttsUtterance = null; return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 0.95; utter.pitch = 1; utter.lang = 'en-US';
+      _ttsUtterance = utter;
+      if (btnEl) { btnEl.classList.add('speaking'); btnEl.textContent = '🔊 Stop'; }
+      utter.onend = () => {
+        if (btnEl) { btnEl.classList.remove('speaking'); btnEl.innerHTML = '🔊 Listen'; }
+        _ttsUtterance = null;
+      };
+      utter.onerror = () => {
+        if (btnEl) { btnEl.classList.remove('speaking'); btnEl.innerHTML = '🔊 Listen'; }
+        _ttsUtterance = null;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ── DICTATION (SPEECH-TO-TEXT) ──
+    let _recognition = null;
+    function startDictation(inputId, btnId) {
+      if (!('webkitSpeechRecognition' in window)) { alert('Speech dictation is not supported in this browser. Try Chrome.'); return; }
+      const btn = $(btnId);
+      const input = $(inputId);
+      if (btn.classList.contains('listening')) {
+        if (_recognition) _recognition.stop();
+        return;
+      }
+      _recognition = new webkitSpeechRecognition();
+      _recognition.continuous = true;
+      _recognition.interimResults = true;
+      _recognition.lang = 'en-US';
+
+      _recognition.onstart = () => {
+        btn.classList.add('listening');
+        btn.innerHTML = '🛑 Stop Dictation';
+      };
+
+      let finalTranscript = input.value;
+
+      _recognition.onresult = (event) => {
+        let interimTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) finalTranscript += event.results[i][0].transcript;
+          else interimTranscript += event.results[i][0].transcript;
+        }
+        input.value = finalTranscript + interimTranscript;
+      };
+
+      _recognition.onerror = (e) => { console.error('Speech recognition error', e); };
+      _recognition.onend = () => {
+        btn.classList.remove('listening');
+        btn.innerHTML = '🎤 Dictate';
+        _recognition = null;
+      };
+
+      _recognition.start();
+    }
+
+    // ── DROP ZONE ──
+    const dz = $('dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); handleFiles(e.dataTransfer.files); });
+    function handleFileSelect(input) { handleFiles(input.files); }
+    function handleFiles(files) {
+      const list = $('fileList'); list.innerHTML = '';
+      Array.from(files).forEach(f => {
+        const ext = f.name.split('.').pop().toUpperCase();
+        list.innerHTML += `<div class="file-item"><div class="fi-icon">📄</div><span>${f.name}</span><span style="margin-left:auto;color:var(--text2)">${(f.size / 1024).toFixed(1)} KB</span></div>`;
+      });
+      window._selectedFiles = files;
+      $('btnGenerateVideos').disabled = false;
+    }
+
+    // ── PHASE 1: GENERATE VIDEOS ──
+    async function generateLearnVideos() {
+      const files = window._selectedFiles;
+      if (!files || !files.length) return;
+      $('btnGenerateVideos').disabled = true;
+      updateSteps('p1s', 2, 2);
+
+      // Upload file — pass session_id so backend resets question bank for this session
+      const fd = new FormData();
+      Array.from(files).forEach(f => fd.append('files', f));
+      // Append session_id as form field so learn-upload can reset quiz state
+      fd.append('session_id', sessionId);
+      show('uploadStatus'); $('uploadStatus').innerHTML = '<div class="loading-bar"></div>';
+      let uploadRes;
+      try {
+        uploadRes = await apiForm('/api/phase1/learn-upload', fd);
+        extractedText = uploadRes.extracted_text || '';
+        $('extractedTextPanel').textContent = extractedText || '[No text extracted]';
+        // Reset quiz so a fresh quiz is generated from the new file
+        quizInitialized = false;
+        reassessInitialized = false;
+        // Keep btnGoQuiz disabled until all video checkboxes are checked
+        $('btnGoQuiz').disabled = true;
+        // Show shortcut to Study Material
+        if ($('btnViewStudyMaterial')) $('btnViewStudyMaterial').style.display = 'inline-block';
+      } catch (e) { showAlert('uploadStatus', '❌ Upload failed: ' + e.message, 'danger'); return; }
+
+      // Show text panel
+      hide('p1Step1'); show('p1Step2');
+      $('videoLoadingBar').style.display = 'block';
+      $('videoStatusMsg').innerHTML = '⏳ Generating training videos…';
+
+      // Generate video prompts
+      try {
+        const p = await api('POST', '/api/phase1/learn-video-prompts', { session_id: sessionId, extracted_text: extractedText });
+        setDot('a1', 'healthy');
+        $('videoStatusMsg').textContent = 'Rendering training videos (this may take 2-3 min)…';
+        const vr = await api('POST', '/api/phase1/learn-generate-videos', { session_id: sessionId });
+        currentVideos = vr.videos || [];
+        renderVideos();
+
+        // Show Study Material button and success state
+        show('videosDoneMsg');
+        if ($('btnViewStudyMaterial')) $('btnViewStudyMaterial').style.display = 'inline-block';
+        $('videosDoneMsg').innerHTML = `<div class="alert alert-success">✅ Training videos ready! Watch all videos and mark them as completed, then proceed to Phase 2.</div>`;
+
+        showCongrats('🎬', 'Training Videos Ready!',
+          'Your training videos are ready. Please watch each video and mark it as completed using the checkbox. Once all videos are marked complete, the "Move to Phase 2" button will be enabled.',
+          'Start Watching →',
+          null
+        );
+      } catch (e) {
+        $('videoStatusMsg').textContent = '⚠️ Video generation failed: ' + e.message;
+        $('videoLoadingBar').style.display = 'none';
+        currentVideos = [];
+        // Enable Move to Phase 2 if no videos to watch
+        $('btnGoQuiz').disabled = false;
+      }
+    }
+
+    function renderVideos() {
+      $('videoLoadingBar').style.display = 'none';
+      if (!currentVideos.length) {
+        $('videoStatusMsg').textContent = 'No videos generated.';
+        // Enable button if there are no videos to watch
+        $('btnGoQuiz').disabled = false;
+        return;
+      }
+      hide('videoStatusMsg'); show('videoPlayerWrap');
+      const thumbs = $('videoThumbs'); thumbs.innerHTML = '';
+      currentVideos.forEach((v, i) => {
+        thumbs.innerHTML += `
+          <div class="video-thumb ${i === 0 ? 'active' : ''}" onclick="setVideo(${i})" style="position:relative">
+            <div style="display:flex;align-items:center;gap:6px;justify-content:center">
+              <input type="checkbox" id="vidCheck_${i}" class="vid-complete-check"
+                onchange="checkVideoCompletion()" onclick="event.stopPropagation()"
+                style="width:16px;height:16px;accent-color:var(--accent);cursor:pointer">
+              <span>🎬 Video ${i + 1}</span>
+            </div>
+            <small style="color:var(--text2)">${v.topic || 'Topic ' + (i + 1)}</small>
+          </div>`;
+      });
+      setVideo(0);
+      show('videosDoneMsg');
+      // Ensure button is disabled until all checkboxes are checked
+      $('btnGoQuiz').disabled = true;
+    }
+
+    function checkVideoCompletion() {
+      const checks = document.querySelectorAll('.vid-complete-check');
+      if (checks.length === 0) { $('btnGoQuiz').disabled = false; return; }
+      const allChecked = Array.from(checks).every(cb => cb.checked);
+      $('btnGoQuiz').disabled = !allChecked;
+    }
+
+    function setVideo(idx) {
+      currentVideoIdx = idx;
+      const v = currentVideos[idx];
+      const video = $('mainVideo'), ph = $('videoPlaceholder');
+      const titleText = v ? (v.topic || 'Video ' + (idx + 1)) : 'No video';
+
+      $('videoTitleTop').textContent = titleText;
+
+      if (v && v.video_url) {
+        video.src = v.video_url; video.play().catch(() => { });
+        ph.style.display = 'none';
+
+        // Proxy download to evade cross-origin browser limits
+        const dlFilename = `CCMS_Phase1_Video_${idx + 1}.mp4`;
+        $('videoDlBtn').href = `/api/download?url=${encodeURIComponent(v.video_url)}&filename=${encodeURIComponent(dlFilename)}`;
+        $('videoDlBtn').download = dlFilename;
+        $('videoDlBtn').style.display = 'inline-block';
+      } else {
+        video.src = ''; ph.style.display = 'flex';
+        $('videoPlaceholderText').textContent = v ? '🎬 ' + titleText + ' — Rendering…' : 'No video';
+        $('videoDlBtn').style.display = 'none';
+      }
+      $('vidInfo').textContent = `Video ${idx + 1} of ${currentVideos.length}`;
+      document.querySelectorAll('.video-thumb').forEach((t, i) => t.className = 'video-thumb' + (i === idx ? ' active' : ''));
+    }
+
+    function changeVideo(dir) {
+      const next = (currentVideoIdx + dir + currentVideos.length) % currentVideos.length;
+      setVideo(next);
+    }
+    function backToUpload() { hide('p1Step2'); show('p1Step1'); updateSteps('p1s', 2, 1); }
+
+    // ── PHASE 2: ADAPTIVE ASSESSMENT LOOP ──
+    let quizInitialized = false;
+    let reassessInitialized = false;
+
+    // ── Timer & Anti-Navigation State ──
+    let assessmentTimerInterval = null;
+    let assessmentTimeRemaining = 0;
+    let assessmentViolations = 0;
+    let quizTimerSection = '';
+
+    function startAssessmentTimer(seconds, sectionName) {
+      if (assessmentTimerInterval) clearInterval(assessmentTimerInterval);
+      assessmentTimeRemaining = seconds;
+      quizTimerSection = sectionName;
+      if ($('quizTimerLabel')) $('quizTimerLabel').textContent = sectionName + ' Section';
+      updateTimerUI();
+
+      assessmentTimerInterval = setInterval(() => {
+        assessmentTimeRemaining--;
+        updateTimerUI();
+        if (assessmentTimeRemaining <= 0) {
+          clearInterval(assessmentTimerInterval);
+          handleTimerExpiry();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      if (!$('quizTimerText')) return;
+      const m = Math.floor(assessmentTimeRemaining / 60).toString().padStart(2, '0');
+      const s = (assessmentTimeRemaining % 60).toString().padStart(2, '0');
+      $('quizTimerText').textContent = `${m}:${s}`;
+      if (assessmentTimeRemaining <= 60) {
+        $('quizTimerText').style.color = 'var(--danger)';
+      } else {
+        $('quizTimerText').style.color = 'var(--accent)';
+      }
+    }
+
+    function handleTimerExpiry() {
+      alert(`Time is up for the ${quizTimerSection} section!`);
+      if (quizTimerSection === 'MCQ') {
+        nextToTheory(true); // pass true to skip validation
+      } else {
+        submitAllAnswers(true); // pass true to skip validation
+      }
+    }
+
+    function stopAssessmentTimer() {
+      if (assessmentTimerInterval) clearInterval(assessmentTimerInterval);
+      assessmentTimerInterval = null;
+      if ($('quizTimerBar')) hide('quizTimerBar');
+    }
+
+    function isAssessmentRunning() {
+      return assessmentTimerInterval !== null && $('p2StepA') && !$('p2StepA').classList.contains('hidden');
+    }
+
+    function recordViolation() {
+      assessmentViolations++;
+      if ($('quizWarningText')) {
+        $('quizWarningText').textContent = `Violations: ${assessmentViolations}/3`;
+      }
+      if (assessmentViolations >= 3) {
+        alert("You have violated the assessment rules 3 times by navigating away. The test will now auto-submit.");
+        stopAssessmentTimer();
+        submitAllAnswers(true);
+      } else {
+        alert(`WARNING: Please do not switch tabs or minimize the window during the assessment. Violation ${assessmentViolations}/3.`);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isAssessmentRunning()) {
+        recordViolation();
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      if (isAssessmentRunning()) {
+        recordViolation();
+      }
+    });
+
+    // let quizQuestions = []; // REPLACED: already declared globally at line 1566
+    // let quizUserAnswers = []; // REPLACED: will use global scope instead
+    // let currentQuizPage = 1; // 1: MCQ, 2: Theory
+    // Moving these to top-level for consistency if they aren't there
+
+    async function initQuiz() {
+      if (quizInitialized) return;
+      updateSteps('p2s', 4, 1);
+      ['p2StepB', 'p2StepC', 'p2StepD'].forEach(id => { const el = $(id); if (el) el.classList.add('hidden'); });
+      show('p2StepA');
+      $('quizLoading').style.display = 'block'; hide('quizContainer');
+      $('quizNavBar').style.display = 'none';
+      if ($('quizTimerBar')) hide('quizTimerBar');
+
+      quizInitialized = true;
+      try {
+        const r = await api('POST', '/api/phase2/quiz/generate', { session_id: sessionId });
+        quizQuestions = r.questions || [];
+        quizUserAnswers = new Array(quizQuestions.length).fill('');
+        currentQuizPage = 1;
+
+        setDot('a2', 'healthy');
+        renderQuizBatch();
+
+        $('quizLoading').style.display = 'none'; show('quizContainer');
+        $('quizNavBar').style.display = 'flex';
+
+        if ($('quizTimerBar')) show('quizTimerBar');
+        startAssessmentTimer(10 * 60, 'MCQ');
+
+        if (r.bank_size) {
+          const info = document.createElement('div');
+          info.className = 'alert alert-info';
+          info.style.cssText = 'margin-bottom:16px;font-size:.82rem';
+          info.innerHTML = `📚 <strong>${r.bank_size} questions</strong> generated from your document. Page 1: 5 MCQs. Page 2: 5 Theory questions.`;
+          $('quizContainer').insertBefore(info, $('quizContainer').firstChild);
+        }
+      } catch (e) {
+        $('quizLoading').innerHTML = `<div class="alert alert-danger">❌ ${e.message}</div>`;
+        quizInitialized = false;
+      }
+    }
+
+    function renderQuizBatch() {
+      const c = $('quizContainer');
+      // Keep any alert-info at the top if it exists
+      const existingInfo = c.querySelector('.alert-info');
+      c.innerHTML = '';
+      if (existingInfo) c.appendChild(existingInfo);
+
+      const isMCQPage = currentQuizPage === 1;
+      const questionsToRender = isMCQPage
+        ? quizQuestions.filter(q => q.type === 'mcq')
+        : quizQuestions.filter(q => q.type !== 'mcq');
+
+      const title = isMCQPage ? 'Part 1: Multiple Choice Questions' : 'Part 2: Theoretical Questions';
+      const desc = isMCQPage ? 'Select the correct option for each question.' : 'Provide detailed written answers for these questions.';
+
+      c.innerHTML += `
+        <div class="page-header" style="margin-bottom:20px">
+          <h3 style="font-size:1.1rem;margin-bottom:4px">${title}</h3>
+          <p style="font-size:.85rem;color:var(--text2)">${desc}</p>
+        </div>
+      `;
+
+      questionsToRender.forEach((q, idxInBatch) => {
+        const globalIdx = quizQuestions.indexOf(q);
+        const qId = `quiz_ans_${globalIdx}`;
+
+        let inputHtml = '';
+        if (q.type === 'mcq') {
+          const opts = q.options || { A: '', B: '', C: '', D: '' };
+          inputHtml = `<div class="options-grid" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">`;
+          ['A', 'B', 'C', 'D'].forEach(letter => {
+            const checked = quizUserAnswers[globalIdx] === letter ? 'checked' : '';
+            inputHtml += `
+              <label class="mcq-option" style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;cursor:pointer;text-align:left;width:100%">
+                <input type="radio" name="${qId}" value="${letter}" ${checked} onchange="quizUserAnswers[${globalIdx}]='${letter}'">
+                <span style="font-weight:700;color:var(--accent);min-width:20px">${letter}:</span>
+                <span style="font-size:.88rem">${opts[letter]}</span>
+              </label>
+            `;
+          });
+          inputHtml += `</div>`;
+        } else {
+          inputHtml += `
+            <textarea class="answer-input" id="${qId}" style="min-height:96px" placeholder="Type your answer here…" 
+              oninput="quizUserAnswers[${globalIdx}]=this.value">${quizUserAnswers[globalIdx]}</textarea>
+            <div style="margin-top:8px">
+              <button class="btn btn-outline" id="dict_${globalIdx}" onclick="startDictation('${qId}','dict_${globalIdx}')" style="padding:6px 12px;font-size:.8rem">🎤 Dictate</button>
+            </div>
+          `;
+        }
+
+        c.innerHTML += `
+          <div class="quiz-card" id="qcard_${globalIdx}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div class="question-num">
+                Question ${globalIdx + 1} of ${quizQuestions.length}
+                ${q.topic ? ' · <span class="tag tag-accent">' + q.topic + '</span>' : ''}
+              </div>
+              <button class="voice-btn" onclick="speak(document.getElementById('qtxt_${globalIdx}').textContent, this)">🔊 Listen</button>
+            </div>
+            <div class="question-text" id="qtxt_${globalIdx}">${q.question}</div>
+            ${inputHtml}
+          </div>`;
+      });
+
+      // Update nav bar
+      const nav = $('quizNavBar');
+      nav.innerHTML = '';
+      if (currentQuizPage === 1) {
+        nav.innerHTML = `
+          <button class="btn btn-outline" onclick="goPhaseInternal(1)">◀ Back to Learn</button>
+          <button class="btn btn-primary" onclick="nextToTheory()" style="padding:11px 28px;width:auto;min-width:0;font-size:.93rem">Next to Theory Questions →</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button class="btn btn-outline" onclick="currentQuizPage=1; renderQuizBatch(); window.scrollTo(0,0)">◀ Back to MCQs</button>
+          <button class="btn btn-primary" id="btnSubmitAll" onclick="submitAllAnswers()" style="padding:11px 28px;width:auto;min-width:0;font-size:.93rem">Submit All Answers →</button>
+        `;
+      }
+    }
+
+    function nextToTheory(force = false) {
+      if (!force) {
+        // Validate MCQs are answered
+        const mcqIndices = quizQuestions.map((q, i) => q.type === 'mcq' ? i : -1).filter(i => i !== -1);
+        const missing = mcqIndices.filter(i => !quizUserAnswers[i]);
+        if (missing.length) {
+          alert(`Please select an option for all MCQs before continuing.\nMissing: Q${missing.map(i => i + 1).join(', Q')}`);
+          return;
+        }
+      }
+      currentQuizPage = 2;
+      renderQuizBatch();
+      window.scrollTo(0, 0);
+      startAssessmentTimer(15 * 60, 'Theory');
+    }
+
+    async function submitAllAnswers(force = false) {
+      if (!force) {
+        // Validate Theory answers
+        const theoryIndices = quizQuestions.map((q, i) => q.type !== 'mcq' ? i : -1).filter(i => i !== -1);
+        const missing = theoryIndices.filter(i => !quizUserAnswers[i].trim());
+        if (missing.length) {
+          alert(`Please provide answers for all theory questions.\nMissing: Q${missing.map(i => i + 1).join(', Q')}`);
+          return;
+        }
+      }
+
+      const btn = $('btnSubmitAll');
+      btn.disabled = true; btn.textContent = '⏳ Evaluating all answers…';
+      stopAssessmentTimer();
+
+      try {
+        const r = await api('POST', '/api/phase2/quiz/submit-all', {
+          session_id: sessionId,
+          answers: quizUserAnswers
+        });
+        currentReportData = r;
+        showAssessmentReport(r, 'initial');
+        hide('p2StepA'); show('p2StepB');
+        updateSteps('p2s', 4, 2);
+        window.scrollTo(0, 0);
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'Submit All Answers →';
+        alert('Evaluation error: ' + e.message);
+      }
+    }
+
+    // Full assessment report: topic breakdown + per-question feedback + action buttons
+    function showAssessmentReport(result, type) {
+      const {
+        scorecard = {}, passed, wrong_topics = [], percentage = 0,
+        pass_threshold = 60, correct_ids = [], incorrect_ids = [], attempt = 1
+      } = result;
+      const scores = scorecard.scores || [];
+
+      // ── Topic stats ──────────────────────────────────────────────────────
+      const topicStats = {};
+      scores.forEach(s => {
+        const t = s.topic || 'General';
+        if (!topicStats[t]) topicStats[t] = { total: 0, count: 0, passed: 0 };
+        topicStats[t].total += (s.score || 0);
+        topicStats[t].count++;
+        if (s.passed) topicStats[t].passed++;
+      });
+
+      const topicRows = Object.entries(topicStats).map(([t, st]) => {
+        const avg = Math.round(st.total / st.count);
+        const ok = avg >= 15;
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:8px;background:var(--bg3);margin-bottom:8px;border-left:3px solid ${ok ? 'var(--green)' : 'var(--danger)'}">
+            <div>
+              <div style="font-weight:600;font-size:.92rem">${t}</div>
+              <div style="font-size:.78rem;color:var(--text2);margin-top:2px">${st.passed}/${st.count} questions passed · avg ${avg}/20</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:1.3rem;font-weight:700;color:${ok ? 'var(--green)' : 'var(--danger)'}">${avg}/20</div>
+              <span class="tag ${ok ? 'tag-green' : 'tag-danger'}" style="font-size:.72rem">${ok ? '✓ Passed' : '✗ Weak'}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      // ── Per-question rows ────────────────────────────────────────────────
+      const currentQs = type === 'initial' ? quizQuestions : reassessQuestions;
+      const qRows = scores.map((s, i) => {
+        const q = currentQs[i] || {};
+        const rawFb = s.feedback || '';
+        const fmtFb = rawFb
+          .replace(/✅/g, '<span style="color:var(--green)">✅</span>')
+          .replace(/❌/g, '<span style="color:var(--danger)">❌</span>')
+          .replace(/📌/g, '<span style="color:var(--accent2)">📌</span>')
+          .replace(/💡/g, '<span style="color:var(--gold)">💡</span>')
+          .replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
+        return `
+          <div style="padding:14px;background:var(--bg3);border-radius:8px;margin-bottom:10px;border-left:3px solid ${s.passed ? 'var(--green)' : 'var(--danger)'}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px">
+              <div>
+                <strong style="font-size:.95rem">Q${i + 1}</strong>
+                ${s.topic ? `<span class="tag tag-accent" style="font-size:.72rem;margin-left:6px">${s.topic}</span>` : ''}
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+                <button class="voice-btn" onclick="speak(\`${rawFb.replace(/`/g, "'")}\`, this)">🔊 Read</button>
+                <span class="score-badge ${s.passed ? 'pass' : 'fail'}">${s.passed ? '✓' : '✗'} ${s.score || 0}/20</span>
+              </div>
+            </div>
+            <div style="font-size:.84rem;color:var(--text2);margin-bottom:8px;font-style:italic;line-height:1.4">${q.question || ''}</div>
+            <div class="feedback-text" style="line-height:1.8;font-size:.85rem">${fmtFb}</div>
+          </div>`;
+      }).join('');
+
+      const attemptLabel = attempt === 1 ? 'Initial Assessment' : `Re-Assessment #${attempt - 1}`;
+      const passColor = passed ? 'var(--green)' : 'var(--danger)';
+      const barColor = passed
+        ? 'linear-gradient(90deg,var(--green),#00a875)'
+        : 'linear-gradient(90deg,var(--danger),#cc3355)';
+
+      $('assessmentReportCard').innerHTML = `
+        <!-- Score Header -->
+        <div class="card" style="text-align:center;padding:28px 24px;margin-bottom:16px;
+             background:${passed ? 'rgba(0,200,150,.06)' : 'rgba(255,77,109,.06)'};
+             border-color:${passed ? 'rgba(0,200,150,.3)' : 'rgba(255,77,109,.3)'}">
+          <div style="font-size:3rem;margin-bottom:10px">${passed ? '🏆' : '📋'}</div>
+          <h3 style="font-size:1.5rem;font-weight:700;margin-bottom:4px;color:${passColor}">
+            ${passed ? 'Assessment Passed!' : 'Assessment Not Yet Passed'}
+          </h3>
+          <div style="color:var(--text2);font-size:.88rem;margin-bottom:18px">
+            ${attemptLabel} · Pass threshold: ${pass_threshold}%
+          </div>
+          <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:18px">
+            <div>
+              <div style="font-size:2.4rem;font-weight:800;color:${passColor}">${percentage}%</div>
+              <div style="font-size:.78rem;color:var(--text2)">Overall Score</div>
+            </div>
+            <div>
+              <div style="font-size:2.4rem;font-weight:800;color:var(--accent2)">${scorecard.total_score || 0}/${scores.length * 20}</div>
+              <div style="font-size:.78rem;color:var(--text2)">Total Points</div>
+            </div>
+            <div>
+              <div style="font-size:2.4rem;font-weight:800;color:${correct_ids.length === scores.length ? 'var(--green)' : 'var(--text)'}">${correct_ids.length}/${scores.length}</div>
+              <div style="font-size:.78rem;color:var(--text2)">Questions Passed</div>
+            </div>
+          </div>
+          <div class="progress-bar-wrap" style="max-width:460px;margin:0 auto 6px">
+            <div class="progress-bar-fill" style="width:${percentage}%;background:${barColor}"></div>
+          </div>
+        </div>
+
+        <!-- Topic Breakdown -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header">
+            <div class="icon" style="background:rgba(108,99,255,.2)">📊</div>
+            <h3>Topic-wise Performance</h3>
+          </div>
+          ${topicRows}
+          <div style="margin-top:12px">
+            ${wrong_topics.length
+          ? `<div><strong style="color:var(--danger);display:block;margin-bottom:6px">⚠️ Weak Topics (requiring remediation):</strong>
+                 ${wrong_topics.map(t => `<span class="tag tag-danger" style="margin:3px 3px 3px 0">${t}</span>`).join('')}</div>`
+          : '<div class="alert alert-success" style="margin-top:4px">✅ Excellent! All topics passed.</div>'}
+          </div>
+        </div>
+
+        <!-- AI Summary -->
+        ${scorecard.scorecard_summary ? `
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header">
+            <div class="icon" style="background:rgba(0,229,255,.15)">🤖</div>
+            <h3>AI Assessment Summary</h3>
+          </div>
+          <p style="color:var(--text2);line-height:1.75;font-size:.9rem">${scorecard.scorecard_summary}</p>
+        </div>` : ''}
+
+        <!-- Per-Question Results -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header">
+            <div class="icon" style="background:rgba(0,200,150,.2)">📝</div>
+            <h3>Question-by-Question Results</h3>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+            <span class="tag tag-green">✓ Correct: ${correct_ids.length}</span>
+            <span class="tag tag-danger">✗ Incorrect: ${incorrect_ids.length}</span>
+            ${(scorecard.weak_skills || []).map(s => `<span class="tag tag-gold" style="font-size:.72rem">${s}</span>`).join('')}
+          </div>
+          ${qRows}
+        </div>`;
+
+      // ── Action buttons ───────────────────────────────────────────────────
+      const actEl = $('p2StepBActions');
+      if (passed) {
+        actEl.innerHTML = `
+          <button class="btn btn-success"
+            style="padding:14px 32px;font-size:1.05rem;animation:pulse .9s infinite alternate"
+            onclick="goPhaseInternal(3)">🚀 Go to Phase 3 — Lead Generation →</button>`;
+        unlockPhase(3);
+        setTimeout(() => showCongrats(
+          '🏆', 'Assessment Passed!',
+          `You scored ${percentage}% — above the ${pass_threshold}% pass threshold. Ready for Phase 3!`,
+          'Go to Phase 3 →', () => goPhaseInternal(3)
+        ), 500);
+      } else {
+        actEl.innerHTML = `
+          <button class="btn btn-danger"
+            style="padding:14px 28px;font-size:1rem"
+            onclick="beginRemediation()">🔄 Start Re-Assessment →</button>`;
+      }
+    }
+
+    // Try to generate remedial videos; if it fails just skip and let user proceed
+    async function beginRemediation() {
+      showP2Step('C');
+      remedialVideos = [];
+      const wrap = $('remedialVideoWrap');
+      wrap.innerHTML = `<div class="card" style="text-align:center;padding:40px">
+        <div class="spinner" style="margin:0 auto 12px"></div>
+        <p style="color:var(--text2)">Generating remedial videos for weak topics…</p>
+      </div>`;
+
+      try {
+        await api('POST', '/api/phase2/quiz/remedial-prompts', { session_id: sessionId });
+        const r = await api('POST', '/api/phase2/quiz/generate-remedial', { session_id: sessionId });
+        remedialVideos = r.videos || [];
+        if (remedialVideos.length > 0) {
+          renderRemedialVideos();
+        } else {
+          wrap.innerHTML = `<div class="alert alert-info" style="text-align:center;padding:20px">
+            ℹ️ No remedial videos available. Click <strong>Start Re-Assessment</strong> below to continue.
+          </div>`;
+        }
+      } catch (e) {
+        console.warn('Remedial video generation skipped (fallback to re-assessment):', e.message);
+        wrap.innerHTML = `<div class="alert alert-info" style="text-align:center;padding:20px">
+          ⚠️ Remedial video generation skipped due to an API limitation.<br>
+          Click <strong>Start Re-Assessment</strong> below — the system will continue without videos.
+        </div>`;
+      }
+    }
+
+    // Re-assessment: generate 10 fresh questions from only the failed topics
+    async function startReassessment() {
+      reassessAttempt++;
+      showP2Step('D');
+      if ($('reassessTitle')) $('reassessTitle').textContent = `🔄 Re-Assessment #${reassessAttempt}`;
+      if ($('reassessSubtitle')) $('reassessSubtitle').textContent =
+        `10 new questions from your weak topics (attempt ${reassessAttempt})`;
+      show('reassessLoading'); hide('reassessContainer');
+      $('reassessNavBar').style.display = 'none';
+
+      try {
+        const r = await api('POST', '/api/phase2/quiz/reassessment', { session_id: sessionId });
+        reassessQuestions = r.questions || [];
+        renderAllQuestionsForm(reassessQuestions, 'reassessContainer', 'reassess');
+        hide('reassessLoading'); show('reassessContainer');
+        $('reassessNavBar').style.display = 'flex';
+        const btn = $('btnSubmitReassess');
+        if (btn) { btn.disabled = false; btn.textContent = 'Submit Re-Assessment →'; }
+        window.scrollTo(0, 0);
+      } catch (e) {
+        $('reassessLoading').innerHTML = `<div class="alert alert-danger">❌ ${e.message}</div>`;
+      }
+    }
+
+    // Submit re-assessment answers in bulk
+    async function submitReassessment() {
+      const missing = [];
+      const answers = reassessQuestions.map((_, i) => {
+        const el = $(`reassess_ans_${i}`);
+        const val = el ? el.value.trim() : '';
+        if (!val) missing.push(i + 1);
+        return val;
+      });
+      if (missing.length) {
+        alert(`Please answer all questions.\nMissing: Q${missing.join(', Q')}`);
+        return;
+      }
+
+      const btn = $('btnSubmitReassess');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Evaluating…'; }
+
+      try {
+        const r = await api('POST', '/api/phase2/quiz/submit-reassessment-all', { session_id: sessionId, answers });
+        currentReportData = r;
+        showAssessmentReport(r, 'reassessment');
+        hide('p2StepD'); show('p2StepB');
+        updateSteps('p2s', 4, 2);
+        window.scrollTo(0, 0);
+      } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Submit Re-Assessment →'; }
+        alert('Evaluation error: ' + e.message);
+      }
+    }
+
+    function showP2Step(s) {
+      ['A', 'B', 'C', 'D'].forEach(x => {
+        const el = $('p2Step' + x);
+        if (el) el.classList.add('hidden');
+      });
+      const el = $('p2Step' + s);
+      if (el) el.classList.remove('hidden');
+      updateSteps('p2s', 4, ['A', 'B', 'C', 'D'].indexOf(s) + 1);
+    }
+
+    // Remedial video rendering (re-used from original)
+    function renderRemedialVideos() {
+      const wrap = $('remedialVideoWrap');
+      if (!remedialVideos.length) {
+        wrap.innerHTML = '<div class="alert alert-info">No remedial videos available.</div>';
+        return;
+      }
+      wrap.innerHTML = `<div class="card" style="padding:16px">
+        <div class="video-title-bar">
+          <span id="remVideoTitleTop">Remedial Video</span>
+          <a href="#" id="remVideoDlBtn" class="dl-btn" download>⬇ Download</a>
+        </div>
+        <div class="video-player" style="border-radius:0 0 var(--radius) var(--radius);margin-bottom:12px">
+          <video id="remedialVideo" controls style="width:100%;height:100%"></video>
+          <div id="remedialPlaceholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#1a1a2a;color:#aab0cc;font-size:.85rem;flex-direction:column;gap:8px">
+            <span style="font-size:2rem">📚</span><span id="remPlText">Loading…</span>
+          </div>
+        </div>
+        <div class="video-nav">
+          <button class="btn btn-outline" onclick="changeRemedial(-1)">◀ Prev</button>
+          <div class="vid-info" id="remVidInfo">Video 1 of ${remedialVideos.length}</div>
+          <button class="btn btn-outline" onclick="changeRemedial(1)">Next ▶</button>
+        </div>
+        <div class="video-thumb-row" id="remedialThumbs"></div>
+      </div>`;
+      const thumbs = $('remedialThumbs'); thumbs.innerHTML = '';
+      remedialVideos.forEach((v, i) => {
+        thumbs.innerHTML += `<div class="video-thumb ${i === 0 ? 'active' : ''}" onclick="setRemedial(${i})">📚 ${v.topic || 'Topic ' + (i + 1)}</div>`;
+      });
+      setRemedial(0);
+    }
+
+    function setRemedial(idx) {
+      currentRemedialIdx = idx;
+      const v = remedialVideos[idx];
+      const vid = $('remedialVideo'), ph = $('remedialPlaceholder');
+      if (!vid) return;
+      const titleText = v ? (v.topic || 'Video ' + (idx + 1)) : 'No video';
+      if ($('remVideoTitleTop')) $('remVideoTitleTop').textContent = titleText;
+      if (v && v.video_url) {
+        vid.src = v.video_url; ph.style.display = 'none'; vid.play().catch(() => { });
+        const dlFn = `CCMS_Remedial_${idx + 1}.mp4`;
+        if ($('remVideoDlBtn')) {
+          $('remVideoDlBtn').href = `/api/download?url=${encodeURIComponent(v.video_url)}&filename=${encodeURIComponent(dlFn)}`;
+          $('remVideoDlBtn').download = dlFn;
+          $('remVideoDlBtn').style.display = 'inline-block';
+        }
+      } else {
+        vid.src = ''; ph.style.display = 'flex';
+        if ($('remPlText')) $('remPlText').textContent = v ? titleText : 'No video';
+        if ($('remVideoDlBtn')) $('remVideoDlBtn').style.display = 'none';
+      }
+      if ($('remVidInfo')) $('remVidInfo').textContent = `Video ${idx + 1} of ${remedialVideos.length}`;
+      document.querySelectorAll('#remedialThumbs .video-thumb').forEach((t, i) =>
+        t.className = 'video-thumb' + (i === idx ? ' active' : ''));
+    }
+    function changeRemedial(dir) {
+      setRemedial((currentRemedialIdx + dir + remedialVideos.length) % remedialVideos.length);
+    }
+
+
+
+
+    // ── PHASE 3: LEADS ──
+
+
+    // ── PHASE 3: LEADS ──
+    const LEAD_PERSONAS = [
+      { id: 1, name: 'Aakash Sharma', type: 'Business Owner', badge: 'Business' },
+      { id: 2, name: 'Priya Iyer', type: 'IT Director, MNC', badge: 'Salaried' },
+      { id: 3, name: 'Rohan Mehta', type: 'Tech Startup CEO', badge: 'Business' },
+      { id: 4, name: 'Sunita Rao', type: 'Govt Consultant', badge: 'Salaried' }
+    ];
+    let answeredLeads = new Set();
+
+    function loadLeads() {
+      const grid = $('leadsGrid'); grid.innerHTML = '';
+      const sidebar = $('sidebarLeadsList'); sidebar.innerHTML = '';
+
+      LEAD_PERSONAS.forEach(l => {
+        const isBiz = l.badge === 'Business';
+        const isDone = answeredLeads.has(l.id);
+        // Grid Item
+        grid.innerHTML += `<div class="lead-card ${isDone ? 'locked' : ''}" id="leadCard${l.id}" onclick="selectLead(${l.id})">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span class="tag ${isBiz ? 'tag-gold' : 'tag-accent'}">${l.badge}</span>
+        ${isDone ? '<span style="color:var(--green);font-size:1.2rem">✅</span>' : ''}
+      </div>
+      <div class="lead-name">${l.name}</div>
+      <div style="font-size:.78rem;color:var(--text2);margin-top:4px">${l.type}</div>
+    </div>`;
+        // Sidebar Item
+        sidebar.innerHTML += `
+      <div id="sideLead${l.id}" class="nav-item ${isDone ? 'done' : ''}" style="font-size:.8rem;padding:6px 10px;opacity:${isDone ? 0.6 : 1}" onclick="goPhase(3); selectLead(${l.id});">
+        ${isDone ? '✅' : '📞'} ${l.name.split(' ')[0]}
+      </div>
+    `;
+      });
+
+      // Expose final scoreboard button if all are done
+      if (answeredLeads.size >= LEAD_PERSONAS.length) {
+        if ($('btnStep1Supervisor')) $('btnStep1Supervisor').style.display = 'inline-block';
+        if ($('btnStartScenario')) $('btnStartScenario').style.display = 'none';
+        unlockFinalScoreboard();
+      } else {
+        if ($('btnStep1Supervisor')) $('btnStep1Supervisor').style.display = 'none';
+        if ($('btnStartScenario')) $('btnStartScenario').style.display = 'inline-block';
+      }
+    }
+    function selectLead(id) {
+      if (answeredLeads.has(id)) { alert('You have already completed the scenario for this lead.'); return; }
+      selectedLeadId = id;
+      document.querySelectorAll('.lead-card').forEach(c => c.classList.remove('selected'));
+      if ($('leadCard' + id)) $('leadCard' + id).classList.add('selected');
+      document.querySelectorAll('#sidebarLeadsList .nav-item').forEach(c => c.style.border = 'none');
+      if ($('sideLead' + id)) $('sideLead' + id).style.border = '1px solid var(--accent)';
+      $('btnStartScenario').disabled = false;
+      $('sidebarLeadsList').style.display = 'flex';
+    }
+    function showP3Step(s) {
+      ['I', 'II', 'III', 'IV'].forEach(x => { const el = $('p3Step' + x); if (el) { hide(el.id || 'p3Step' + x); } });
+      const map = { I: 'p3StepI', II: 'p3StepII', III: 'p3StepIII', IV: 'p3StepIV' };
+      show(map[s]); updateP3Steps(['I', 'II', 'III', 'IV'].indexOf(s) + 1);
+      if (s === 'I') $('sidebarLeadsList').style.display = 'flex';
+    }
+    async function startScenario() {
+      if (!selectedLeadId) return;
+      showP3Step('II'); updateP3Steps(2);
+
+      // ── Always clear the response box for every new lead ──
+      const responseBox = $('callResponse');
+      if (responseBox) { responseBox.value = ''; }
+
+      $('scenarioBox').textContent = 'Generating scenario…';
+      try {
+        const r = await api('POST', '/api/phase2/scenario', { session_id: sessionId, lead_id: selectedLeadId });
+        $('scenarioBox').textContent = r.scenario || 'Scenario ready.';
+        setDot('a3', 'healthy');
+      } catch (e) { $('scenarioBox').textContent = '❌ ' + e.message; }
+    }
+    async function submitCallResponse() {
+      const resp = $('callResponse').value.trim();
+      if (!resp) { alert('Please type or dictate your call response.'); return; }
+      showP3Step('III'); updateP3Steps(3);
+      $('feedbackLoading').style.display = 'block'; hide('feedbackContent');
+      hide('kpiCardWrap'); hide('improvCard');
+      hide('btnSupervisor'); hide('btnNextLead');
+
+      try {
+        // 1. Give instant feedback AND KPI for this specific call (per-lead score)
+        $('feedbackLoadingMsg').textContent = 'Analyzing your call response…';
+        const fb = await api('POST', '/api/phase2/feedback', { session_id: sessionId, response: resp });
+        $('feedbackText').textContent = fb.feedback || ''; setDot('a4', 'healthy');
+
+        const kpi = await api('POST', '/api/phase2/kpi', { session_id: sessionId });
+        renderKPI(kpi.kpi || kpi);
+        show('kpiCardWrap');
+
+        const imp = await api('POST', '/api/phase2/improvement', { session_id: sessionId });
+        $('improvText').textContent = imp.suggestions || '';
+        show('improvCard'); setDot('a5', 'healthy');
+
+        // Mark lead as answered
+        if (selectedLeadId && !answeredLeads.has(selectedLeadId)) {
+          answeredLeads.add(selectedLeadId);
+          // Store this lead's KPI data in frontend state to calculate final averages later
+          window._allLeadKPIs = window._allLeadKPIs || [];
+          const kpiData = kpi.kpi || kpi;
+          kpiData._leadId = selectedLeadId;
+          kpiData._leadName = LEAD_PERSONAS.find(l => l.id === selectedLeadId)?.name || `Lead ${selectedLeadId}`;
+          window._allLeadKPIs.push(kpiData);
+        }
+        loadLeads(); // refresh grid UI (also unlocks Final Scoreboard btn if all done)
+
+        // 2. Are all leads done?
+        if (answeredLeads.size >= LEAD_PERSONAS.length) {
+          show('btnSupervisor'); // Show the final report button
+          unlockFinalScoreboard(); // enable sidebar button too
+        } else {
+          $('btnNextLead').textContent = `Next Lead (${answeredLeads.size}/${LEAD_PERSONAS.length}) ▶`;
+          show('btnNextLead'); // prompt for next lead
+        }
+
+        $('feedbackLoading').style.display = 'none'; show('feedbackContent');
+      } catch (e) { $('feedbackLoading').innerHTML = `<div class="alert alert-danger">❌ ${e.message}</div>`; }
+    }
+    function renderKPI(kpi) {
+      const keys = [{ k: 'call_quality_score', l: 'Call Quality' }, { k: 'conversion_rate', l: 'Conversion Rate' }, { k: 'objection_handling_score', l: 'Objection Handling' }, { k: 'empathy_score', l: 'Empathy' }];
+      $('kpiGrid').innerHTML = keys.map(({ k, l }) => `<div class="kpi-card"><div class="kpi-val">${kpi[k] || 0}%</div><div class="kpi-label">${l}</div></div>`).join('');
+      $('kpiSummary').textContent = kpi.kpi_summary || '';
+    }
+    async function showP3Step_IV_withLoad() {
+      showP3Step('IV'); updateP3Steps(4);
+      $('supervisorLoading').style.display = 'block'; hide('supervisorContent');
+      try {
+        const r = await api('POST', '/api/phase2/supervisor', { session_id: sessionId });
+        renderSupervisor(r.health_report || r);
+        $('supervisorLoading').style.display = 'none'; show('supervisorContent');
+        ['a1', 'a2', 'a3', 'a4', 'a5'].forEach(a => setDot(a, r.health_report ? r.health_report[a + '_status'] : 'healthy'));
+        // Phase 3 complete!
+        const rec = (r.health_report || r).final_recommendation || 'Keep';
+        const emojis = { Keep: '🏆', Develop: '📈', Drop: '💪' };
+        setTimeout(() => showCongrats(
+          emojis[rec] || '🎉',
+          'Phase 3 Complete!',
+          `Supervisor A0 has completed its analysis. Recommendation: ${rec}. You've finished the full CCMS 3-phase training program!`,
+          'View Report', null
+        ), 600);
+      } catch (e) { $('supervisorLoading').innerHTML = `<div class="alert alert-danger">❌ ${e.message}</div>`; }
+    }
+    // Wire up the supervisor button safely after DOM is ready
+    // (replaces the old fragile querySelector patch)
+    document.addEventListener('DOMContentLoaded', () => {
+      const supBtn = $('btnSupervisor');
+      if (supBtn) supBtn.onclick = showP3Step_IV_withLoad;
+    });
+
+    function renderSupervisor(h) {
+      const color = h.overall_health === 'healthy' ? 'var(--green)' : 'var(--danger)';
+      const rec = h.final_recommendation || 'N/A';
+      const recColors = { Keep: 'var(--green)', Develop: 'var(--gold)', Drop: 'var(--danger)' };
+
+      // Calculate average KPI from all leads
+      const kpis = window._allLeadKPIs || [];
+      let avgKpiHtml = '';
+      if (kpis.length > 0) {
+        const keys = ['call_quality_score', 'conversion_rate', 'objection_handling_score', 'empathy_score'];
+        const avgs = {};
+        keys.forEach(k => { avgs[k] = Math.round(kpis.reduce((acc, curr) => acc + (curr[k] || 0), 0) / kpis.length); });
+
+        avgKpiHtml = `
+    <div style="margin-bottom:20px;padding:16px;background:var(--bg3);border-radius:8px;border:1px solid var(--border)">
+      <h4 style="margin-bottom:12px;font-size:1rem;color:var(--accent2)">Final Scoreboard (Average of ${kpis.length} Leads)</h4>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-val">${avgs.call_quality_score}%</div><div class="kpi-label">Call Quality</div></div>
+        <div class="kpi-card"><div class="kpi-val">${avgs.conversion_rate}%</div><div class="kpi-label">Conv. Rate</div></div>
+        <div class="kpi-card"><div class="kpi-val">${avgs.objection_handling_score}%</div><div class="kpi-label">Objections</div></div>
+        <div class="kpi-card"><div class="kpi-val">${avgs.empathy_score}%</div><div class="kpi-label">Empathy</div></div>
+      </div>
+    </div>`;
+      }
+
+      $('supervisorReport').innerHTML = `
+    ${avgKpiHtml}
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      ${['a1', 'a2', 'a3', 'a4', 'a5'].map(a => `<span class="tag ${h[a + '_status'] === 'healthy' ? 'tag-green' : 'tag-danger'}">Agent ${a.toUpperCase()} ${h[a + '_status'] === 'healthy' ? '✓' : '✗'}</span>`).join('')}
+    </div>
+    <div style="margin-bottom:12px;font-size:.9rem;color:var(--text2);line-height:1.6">${h.supervisor_log || ''}</div>
+    ${rec !== 'N/A' ? `<div style="margin-top:12px"><strong>Recommendation:</strong> <span style="color:${recColors[rec] || 'var(--accent)'};font-weight:700">${rec}</span></div>` : ''}
+    ${h.recommendation_reason ? `<div style="margin-top:6px;font-size:.85rem;color:var(--text2)">${h.recommendation_reason}</div>` : ''}
+    <div style="margin-top:12px"><span class="tag ${h.overall_health === 'healthy' ? 'tag-green' : 'tag-danger'}">Overall: ${h.overall_health || 'pending'}</span></div>`;
+    }
+    function newLead() { showP3Step('I'); selectedLeadId = null; document.querySelectorAll('.lead-card').forEach(c => c.classList.remove('selected')); $('btnStartScenario').disabled = true; $('callResponse').value = ''; }
+
+    // ── FINAL SCOREBOARD ──
+    function unlockFinalScoreboard() {
+      const btn = $('navFinalScoreboard');
+      if (!btn) return;
+      btn.classList.remove('locked');
+      btn.classList.add('scoreboard-unlock');
+      btn.style.cursor = 'pointer';
+      btn.title = 'View your Final Scoreboard';
+    }
+
+    function openFinalScoreboard() {
+      if (!($('navFinalScoreboard').classList.contains('scoreboard-unlock'))) {
+        // Not yet unlocked
+        alert(`Complete all ${LEAD_PERSONAS.length} lead scenarios to unlock the Final Scoreboard!`);
+        return;
+      }
+      const kpis = window._allLeadKPIs || [];
+      if (!kpis.length) { alert('No lead data yet. Complete at least one lead scenario.'); return; }
+
+      const keys = [
+        { k: 'call_quality_score', l: 'Call Quality', e: '📞' },
+        { k: 'conversion_rate', l: 'Conversion Rate', e: '🏆' },
+        { k: 'objection_handling_score', l: 'Objection Handling', e: '🛡️' },
+        { k: 'empathy_score', l: 'Empathy', e: '❤️' },
+      ];
+      const avgs = {};
+      keys.forEach(({ k }) => {
+        avgs[k] = Math.round(kpis.reduce((acc, kpi) => acc + (kpi[k] || 0), 0) / kpis.length);
+      });
+
+      $('sbSubtitle').textContent = `Average across ${kpis.length} completed lead scenario${kpis.length > 1 ? 's' : ''}`;
+
+      $('sbKpiGrid').innerHTML = keys.map(({ k, l, e }) => `
+        <div class="sb-kpi-card">
+          <div style="font-size:1.4rem;margin-bottom:4px">${e}</div>
+          <div class="sb-kpi-val">${avgs[k]}%</div>
+          <div class="sb-kpi-label">${l}</div>
+        </div>`).join('');
+
+      const overallAvg = Math.round(Object.values(avgs).reduce((a, b) => a + b, 0) / keys.length);
+      const grade = overallAvg >= 80 ? '🌟 Excellent' : overallAvg >= 60 ? '👍 Good' : overallAvg >= 40 ? '📈 Average' : '⚠️ Needs Work';
+
+      $('sbLeadList').innerHTML = kpis.map(k => {
+        const avg = Math.round(([(k.call_quality_score || 0), (k.conversion_rate || 0), (k.objection_handling_score || 0), (k.empathy_score || 0)].reduce((a, b) => a + b, 0)) / 4);
+        const col = avg >= 70 ? 'var(--green)' : avg >= 50 ? 'var(--gold)' : 'var(--danger)';
+        return `<div class="sb-lead-row">
+          <span>📞 ${k._leadName || 'Lead'}</span>
+          <span style="color:${col};font-weight:600">${avg}% avg</span>
+        </div>`;
+      }).join('') + `
+        <div class="sb-lead-row" style="margin-top:8px;border:1px solid rgba(255,215,0,.25);background:rgba(255,215,0,.05)">
+          <span style="font-weight:600">🏆 Overall Score</span>
+          <span style="color:var(--gold);font-weight:700">${overallAvg}% — ${grade}</span>
+        </div>`;
+
+      $('finalScoreboardModal').style.display = 'flex';
+    }
+
+    function closeFinalScoreboard() {
+      $('finalScoreboardModal').style.display = 'none';
+    }
+
+    async function renderStudyMaterial() {
+      $('studyMaterialLoading').style.display = 'block';
+      $('studyMaterialGrid').innerHTML = '';
+      hide('studyMaterialEmpty');
+      try {
+        const db = await api('GET', '/api/dashboard/' + sessionId);
+        const lv = db.learn_videos || [];
+        const rv = db.remedial_videos || [];
+        const allVids = [...lv, ...rv];
+
+        $('studyMaterialLoading').style.display = 'none';
+        if (!allVids.length) { show('studyMaterialEmpty'); return; }
+
+        allVids.forEach((v, idx) => {
+          const isRemedial = v.topic && v.topic.includes('Review:');
+          const badge = isRemedial ? '<span class="tag tag-gold">Remedial</span>' : '<span class="tag tag-accent">Training</span>';
+          const title = v.topic || v.prompt || `Video ${idx + 1}`;
+          const url = v.video_url || '';
+
+          $('studyMaterialGrid').innerHTML += `
+        <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div style="font-weight:600;font-size:.95rem;color:var(--text);line-height:1.4">${title}</div>
+          </div>
+          <div style="margin-bottom:8px">${badge}</div>
+          ${url ? `
+          <div style="border-radius:8px;overflow:hidden;background:#1a1a2a;aspect-ratio:16/9;position:relative">
+            <video src="${url}" controls style="width:100%;height:100%;object-fit:cover;"></video>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:auto">
+            <a href="/api/download?url=${encodeURIComponent(url)}&filename=Curated_${encodeURIComponent(title.replace(/[^a-zA-Z0-9]/g, '_'))}.mp4" download class="dl-btn">⬇ Download</a>
+          </div>
+          ` : `
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg3);border-radius:8px;color:var(--text2);font-size:.85rem;min-height:150px">
+            Video failed to generate
+          </div>
+          `}
+        </div>
+      `;
+        });
+      } catch (e) {
+        $('studyMaterialLoading').innerHTML = `<div class="alert alert-danger">❌ ${e.message}</div>`;
+      }
+    }
+  </script>
+</body>
+
+</html>

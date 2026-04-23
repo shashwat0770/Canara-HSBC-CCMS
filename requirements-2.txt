@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+groq
+pydantic
+python-multipart
+PyMuPDF
+python-pptx
+httpx
+google-generativeai
+gtts
+moviepy
+Pillow
+numpy

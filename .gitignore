@@ -1,0 +1,15 @@
+# Environments
+venv/
+.env
+__pycache__/
+*.pyc
+
+# Local Data
+question_bank/
+static/videos/*.mp4
+uploaded_files.json
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
